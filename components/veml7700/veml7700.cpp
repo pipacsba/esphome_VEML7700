@@ -137,9 +137,11 @@ float VEML7700Sensor::read_lx_() {
   } 
   // finally, determine and return the actual lux value
   float lx = float(als_raw_value) * als_raw_value_multiplier;
-  ESP_LOGD(TAG, "'%s': ALS raw = %u, multiplier = %.5f", this->get_name().c_str(), als_raw_value,
-            als_raw_value_multiplier);
-  ESP_LOGD(TAG, "'%s': Illuminance = %.4flx", this->get_name().c_str(), lx);
+  ESP_LOGD(TAG, "'%s': ALS raw = %u, multiplier = %.5f",
+         LOG_STR_ARG(this->get_log_name()), als_raw_value, als_raw_value_multiplier);
+
+  ESP_LOGD(TAG, "'%s': Illuminance = %.4flx",
+         LOG_STR_ARG(this->get_log_name()), lx);
 
   if (!this->power_on_) {  // turn off if required
     if (!this->refresh_config_reg()) {
